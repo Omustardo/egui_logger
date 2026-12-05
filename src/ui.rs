@@ -1,4 +1,4 @@
-use egui::{Align, Color32, FontSelection, PopupCloseBehavior, RichText, Style, UiBuilder, text::LayoutJob};
+use egui::{text::LayoutJob, Align, Color32, FontSelection, PopupCloseBehavior, RichText, Style, UiBuilder};
 
 use crate::logger::EguiLogger;
 use crate::record::LogRecord;
@@ -65,9 +65,11 @@ pub fn render_logger_ui(logger: &mut EguiLogger, ui: &mut egui::Ui) {
                             if ui.selectable_label(is_currently_shown, &cat_str).clicked() {
                                 // Toggle state
                                 if is_currently_shown {
-                                    logger.hidden_categories_mut().insert(cat_str.to_string()); // Hide it
+                                    logger.hidden_categories_mut().insert(cat_str.to_string());
+                                // Hide it
                                 } else {
-                                    logger.hidden_categories_mut().remove(&cat_str); // Show it
+                                    logger.hidden_categories_mut().remove(&cat_str);
+                                    // Show it
                                 }
                             }
                         }
