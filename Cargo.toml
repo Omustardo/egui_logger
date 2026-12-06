@@ -16,7 +16,9 @@ regex = { version = "1.11" }
 serde = { version = "1.0.219", features = ["derive"] }
 
 [dev-dependencies]
-eframe = "0.32"
+# The example needs a window, not accessibility or wgpu: eframe's default
+# features pull in seventy-odd crates the library never needs.
+eframe = { version = "0.32", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 chrono = { version = "0.4", default-features = false, features = ["alloc", "clock", "serde"] }
